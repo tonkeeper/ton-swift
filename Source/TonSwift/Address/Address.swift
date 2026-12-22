@@ -79,7 +79,7 @@ extension Address: Equatable {
 /// ```
 extension Address: CellCodable, StaticSize {
     
-    public static var bitWidth: Int = 267
+    public static let bitWidth: Int = 267
     
     public func storeTo(builder b: Builder) throws {
         try b.store(uint: 2, bits: 2) // $10
@@ -112,7 +112,7 @@ extension Address: CellCodable, StaticSize {
 
 /// The most compact address encoding that's often used within smart contracts: workchain + hash.
 public struct CompactAddress: Hashable, CellCodable, StaticSize {
-    public static var bitWidth: Int = 8 + 256
+    public static let bitWidth: Int = 8 + 256
     public let inner: Address
     
     init(_ inner: Address) {

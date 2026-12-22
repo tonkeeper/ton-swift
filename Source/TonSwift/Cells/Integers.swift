@@ -28,7 +28,7 @@ public struct Unary: CellCodable {
 }
 
 extension Bool: CellCodable, StaticSize {
-    public static var bitWidth: Int = 1
+    public static let bitWidth: Int = 1
         
     public func storeTo(builder: Builder) throws {
         try builder.store(bit: self)
@@ -43,7 +43,7 @@ extension Bool: CellCodable, StaticSize {
 public struct UInt256: Hashable, CellCodable, StaticSize {
     public var value: BigUInt
     
-    public static var bitWidth: Int = 256
+    public static let bitWidth: Int = 256
     
     init(biguint: BigUInt) {
         value = biguint
@@ -61,7 +61,7 @@ public struct UInt256: Hashable, CellCodable, StaticSize {
 // Unsigned short integers
 
 extension UInt8: CellCodable, StaticSize {
-    public static var bitWidth: Int = 8
+    public static let bitWidth: Int = 8
     
     public func storeTo(builder: Builder) throws {
         try builder.store(uint: self, bits: Self.bitWidth)
@@ -73,7 +73,7 @@ extension UInt8: CellCodable, StaticSize {
 }
 
 extension UInt16: CellCodable, StaticSize {
-    public static var bitWidth: Int = 16
+    public static let bitWidth: Int = 16
     
     public func storeTo(builder: Builder) throws {
         try builder.store(uint: self, bits: Self.bitWidth)
@@ -85,7 +85,7 @@ extension UInt16: CellCodable, StaticSize {
 }
 
 extension UInt32: CellCodable, StaticSize {
-    public static var bitWidth: Int = 32
+    public static let bitWidth: Int = 32
     
     public func storeTo(builder: Builder) throws {
         try builder.store(uint: self, bits: Self.bitWidth)
@@ -97,7 +97,7 @@ extension UInt32: CellCodable, StaticSize {
 }
 
 extension UInt64: CellCodable, StaticSize {
-    public static var bitWidth: Int = 64
+    public static let bitWidth: Int = 64
     
     public func storeTo(builder: Builder) throws {
         try builder.store(uint: self, bits: Self.bitWidth)
@@ -111,7 +111,7 @@ extension UInt64: CellCodable, StaticSize {
 // Signed short integers
 
 extension Int8: CellCodable, StaticSize {
-    public static var bitWidth: Int = 8
+    public static let bitWidth: Int = 8
     
     public func storeTo(builder: Builder) throws {
         try builder.store(int: self, bits: Self.bitWidth)
@@ -123,7 +123,7 @@ extension Int8: CellCodable, StaticSize {
 }
 
 extension Int16: CellCodable, StaticSize {
-    public static var bitWidth: Int = 16
+    public static let bitWidth: Int = 16
     
     public func storeTo(builder: Builder) throws {
         try builder.store(int: self, bits: Self.bitWidth)
@@ -135,7 +135,7 @@ extension Int16: CellCodable, StaticSize {
 }
 
 extension Int32: CellCodable, StaticSize {
-    public static var bitWidth: Int = 32
+    public static let bitWidth: Int = 32
     
     public func storeTo(builder: Builder) throws {
         try builder.store(int: self, bits: Self.bitWidth)
@@ -147,7 +147,7 @@ extension Int32: CellCodable, StaticSize {
 }
 
 extension Int64: CellCodable, StaticSize {
-    public static var bitWidth: Int = 64
+    public static let bitWidth: Int = 64
     
     public func storeTo(builder: Builder) throws {
         try builder.store(int: self, bits: Self.bitWidth)
