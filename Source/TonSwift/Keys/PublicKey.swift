@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct PublicKey: Key, Codable {
+public struct PublicKey: Key, Codable, Sendable {
     public let data: Data
     
     public init(data: Data) {

@@ -1,7 +1,7 @@
 import Foundation
 import BigInt
 
-public struct StonfiSwapData: CellCodable {
+public struct StonfiSwapData: CellCodable, Sendable {
     public let assetToSwap: Address
     public let minAskAmount: BigUInt
     public let userWalletAddress: Address

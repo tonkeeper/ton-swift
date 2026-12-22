@@ -6,7 +6,7 @@ import BigInt
 public typealias Bit = Int
 
 /// Represents unary integer encoding: `0` for 0, `10` for 1, `110` for 2, `1{n}0` for n.
-public struct Unary: CellCodable {
+public struct Unary: CellCodable, Sendable {
     public let value: Int
     
     init(_ v: Int) {
@@ -40,7 +40,7 @@ extension Bool: CellCodable, StaticSize {
 }
 
 /// 256-bit unsigned integer
-public struct UInt256: Hashable, CellCodable, StaticSize {
+public struct UInt256: Hashable, CellCodable, StaticSize, Sendable {
     public var value: BigUInt
     
     public static let bitWidth: Int = 256
@@ -165,7 +165,7 @@ extension Int64: CellCodable, StaticSize {
 //
 
 /// Up-to-31-byte (248-bit) unsigned integer (5-bit length prefix)
-public struct VarUInt248: Hashable, CellCodable {
+public struct VarUInt248: Hashable, CellCodable, Sendable {
     public var value: BigUInt
     public func storeTo(builder: Builder) throws {
         try builder.store(varuint: value, limit: 32)
@@ -176,7 +176,7 @@ public struct VarUInt248: Hashable, CellCodable {
 }
 
 /// Up-to-15-byte (120-bit) unsigned integer (4-bit length prefix)
-public struct VarUInt120: Hashable, CellCodable {
+public struct VarUInt120: Hashable, CellCodable, Sendable {
     public var value: BigUInt
     public func storeTo(builder: Builder) throws {
         try builder.store(varuint: value, limit: 16)
@@ -186,7 +186,7 @@ public struct VarUInt120: Hashable, CellCodable {
     }
 }
 
-public struct IntCoder: TypeCoder {
+public struct IntCoder: TypeCoder, Sendable {
     public typealias T = BigInt
     
     public let bits: Int
@@ -204,7 +204,7 @@ public struct IntCoder: TypeCoder {
     }
 }
 
-public struct UIntCoder: TypeCoder {
+public struct UIntCoder: TypeCoder, Sendable {
     public typealias T = BigUInt
     
     public let bits: Int
@@ -229,7 +229,7 @@ public struct UIntCoder: TypeCoder {
 /// var_uint$_ {n:#} len:(#< n) value:(uint (len * 8)) = VarUInteger n;
 /// var_int$_  {n:#} len:(#< n) value:(int (len * 8))  = VarInteger n;
 /// ```
-public struct VarUIntCoder: TypeCoder {
+public struct VarUIntCoder: TypeCoder, Sendable {
     public typealias T = BigUInt
     
     public let limit: Int

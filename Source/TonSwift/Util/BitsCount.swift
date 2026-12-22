@@ -1,7 +1,7 @@
 import Foundation
 import BigInt
 
-public enum BitsMode {
+public enum BitsMode: Sendable {
     case int
     case uint
 }

@@ -2,7 +2,7 @@ import Foundation
 import BigInt
 import TweetNacl
 
-public struct WalletIdBeta {
+public struct WalletIdBeta: Sendable {
     public let walletVersion: Int8 = 0
     public let subwalletNumber: Int32 = 0
     public let networkGlobalId: Int32

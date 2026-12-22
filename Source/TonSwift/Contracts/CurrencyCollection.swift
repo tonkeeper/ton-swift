@@ -13,7 +13,7 @@ public typealias ExtraCurrencyCollection = [UInt32: VarUInt248]
 /// ```
 /// currencies$_ grams:Grams other:ExtraCurrencyCollection = CurrencyCollection;
 /// ```
-public struct CurrencyCollection: CellCodable {
+public struct CurrencyCollection: CellCodable, Sendable {
     public let coins: Coins
     public let other: ExtraCurrencyCollection
     

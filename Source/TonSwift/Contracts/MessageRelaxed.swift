@@ -8,7 +8,7 @@ import BigInt
                     body:(Either X ^X) = MessageRelaxed X;
  */
 
-public struct MessageRelaxed: CellCodable {
+public struct MessageRelaxed: CellCodable, Sendable {
     public let info: CommonMsgInfoRelaxed
     public let stateInit: StateInit?
     public let body: Cell

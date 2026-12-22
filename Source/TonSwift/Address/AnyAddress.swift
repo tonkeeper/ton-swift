@@ -16,7 +16,7 @@ import Foundation
 /// _ _:MsgAddressExt = MsgAddress;
 /// ```
 ///
-public enum AnyAddress {
+public enum AnyAddress: Sendable {
     case none
     case internalAddr(Address)
     case externalAddr(ExternalAddress)

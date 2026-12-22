@@ -4,7 +4,7 @@ import Foundation
 /// ```
 /// addr_extern$01 len:(## 9) external_address:(bits len) = MsgAddressExt;
 /// ```
-public struct ExternalAddress {
+public struct ExternalAddress: Sendable {
     private(set) var value: Bitstring
 
     public init(value: Bitstring) {

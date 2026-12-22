@@ -1,7 +1,7 @@
 import Foundation
 import BigInt
 
-public enum Tuple {
+public enum Tuple: Sendable {
     case tuple(items: [Tuple])
     case null
     case int(value: BigInt)

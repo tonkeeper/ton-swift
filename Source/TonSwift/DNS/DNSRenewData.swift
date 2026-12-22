@@ -1,7 +1,7 @@
 import Foundation
 import BigInt
 
-public struct DNSRenewData: CellCodable {
+public struct DNSRenewData: CellCodable, Sendable {
   public let queryId: UInt64
   
   public func storeTo(builder: Builder) throws {

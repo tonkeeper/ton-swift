@@ -1,12 +1,12 @@
 import Foundation
 import Clibsodium
 
-public enum X25519 {
+public enum X25519: Sendable {
   enum Error: Swift.Error {
     case sharedSecretError(code: Int)
   }
   
-  public struct PrivateKey: Key, Equatable, Codable {
+  public struct PrivateKey: Key, Equatable, Codable, Sendable {
     public let data: Data
     
     public init(data: Data) {
@@ -14,7 +14,7 @@ public enum X25519 {
     }
   }
   
-  public struct PublicKey: Key, Equatable, Codable {
+  public struct PublicKey: Key, Equatable, Codable, Sendable {
     public let data: Data
     
     public init(data: Data) {

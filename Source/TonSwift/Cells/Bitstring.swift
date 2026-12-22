@@ -2,7 +2,7 @@ import Foundation
 
 
 
-public struct Bitstring: Hashable {
+public struct Bitstring: Hashable, Sendable {
     
     public static let empty = Bitstring(data: .init(), unchecked: (offset: 0, length: 0))
     

@@ -1,7 +1,7 @@
 import Foundation
 import BigInt
 
-public struct StonfiSwapMessage {
+public struct StonfiSwapMessage: Sendable {
     /// Jetton --> Jetton swap message
     public static func internalMessage(userWalletAddress: Address,
                                        minAskAmount: BigUInt,

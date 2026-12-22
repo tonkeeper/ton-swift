@@ -15,25 +15,25 @@ extension Contract {
     }
 }
 
-public struct ContractState {
+public struct ContractState: Sendable {
     let balance: BigInt
     let last: ContractStateLast?
     let state: ContractStateStatus
 }
 
-public struct ContractStateLast {
+public struct ContractStateLast: Sendable {
     let lt: BigInt
     let hash: Data
 }
 
-public enum ContractStateStatus {
+public enum ContractStateStatus: Sendable {
     case uninit
     case active(code: Data?, data: Data?)
     case frozen(stateHash: Data?)
 }
 
 
-public struct OpaqueContract: Contract {
+public struct OpaqueContract: Contract, Sendable {
     public let workchain: Int8
     public let stateInit: StateInit
     

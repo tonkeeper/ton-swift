@@ -1,6 +1,6 @@
 import Foundation
 
-public struct RandomBytes {
+public struct RandomBytes: Sendable {
   public enum Error: Swift.Error {
     case failedGenerate(statusCode: Int)
     case other

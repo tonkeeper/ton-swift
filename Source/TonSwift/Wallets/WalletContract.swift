@@ -9,7 +9,7 @@ public protocol WalletContract: Contract {
 }
 
 /// Message type (external | internal) to sign. Is using in v5 wallet contract
-public enum MessageType {
+public enum MessageType: Sendable {
     case int, ext
     
     var opCode: Int32 {
@@ -20,7 +20,7 @@ public enum MessageType {
     }
 }
 
-public struct WalletTransferData {
+public struct WalletTransferData: Sendable {
     public let seqno: UInt64
     public let messages: [MessageRelaxed]
     public let sendMode: SendMode
@@ -37,7 +37,7 @@ public struct WalletTransferData {
     }
 }
 
-public enum SignaturePosition {
+public enum SignaturePosition: Sendable {
     case front, tail
 }
 

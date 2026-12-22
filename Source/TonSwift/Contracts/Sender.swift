@@ -1,7 +1,7 @@
 import Foundation
 import BigInt
 
-public struct SenderArguments {
+public struct SenderArguments: Sendable {
     let value: BigUInt
     let to: Address
     let sendMode: SendMode

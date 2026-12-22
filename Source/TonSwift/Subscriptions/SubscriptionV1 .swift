@@ -1,12 +1,12 @@
 import Foundation
 
-public struct PayExternalMessage {
+public struct PayExternalMessage: Sendable {
     let address: Address
     let message: Cell
     let body: Cell
 }
 
-public struct SubscriptionV1: Contract {
+public struct SubscriptionV1: Contract, Sendable {
     public let code: Cell
     public var workchain: Int8
     public var wallet: Address

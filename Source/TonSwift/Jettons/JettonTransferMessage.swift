@@ -8,7 +8,7 @@
 import Foundation
 import BigInt
 
-public struct JettonTransferMessage {
+public struct JettonTransferMessage: Sendable {
     public static func internalMessage(jettonAddress: Address,
                                        amount: BigInt,
                                        bounce: Bool,

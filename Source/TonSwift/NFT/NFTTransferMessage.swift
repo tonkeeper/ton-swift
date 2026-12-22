@@ -8,7 +8,7 @@
 import Foundation
 import BigInt
 
-public struct NFTTransferMessage {
+public struct NFTTransferMessage: Sendable {
     public static func internalMessage(nftAddress: Address,
                                        nftTransferAmount: BigUInt,
                                        bounce: Bool,

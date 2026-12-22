@@ -96,7 +96,7 @@ extension Builder: CellCodable {
 }
 
 /// Empty struct to store empty leafs in the dictionaries to form sets.
-public struct Empty: CellCodable {
+public struct Empty: CellCodable, Sendable {
     public static func loadFrom(slice: Slice) throws -> Self {
         return Empty()
     }

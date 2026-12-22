@@ -8,7 +8,7 @@
 import Foundation
 import BigInt
 
-public struct JettonTransferData: CellCodable {
+public struct JettonTransferData: CellCodable, Sendable {
     public let queryId: UInt64
     public let amount: BigUInt
     public let toAddress: Address

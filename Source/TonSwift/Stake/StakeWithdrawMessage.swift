@@ -1,7 +1,7 @@
 import Foundation
 import BigInt
 
-public struct StakeWithdrawMessage {
+public struct StakeWithdrawMessage: Sendable {
   public static func whalesInternalMessage(queryId: BigUInt,
                                            poolAddress: Address,
                                            amount: BigUInt,

@@ -2,7 +2,7 @@ import Foundation
 import BigInt
 import TweetNacl
 
-public enum WalletContractV3Revision {
+public enum WalletContractV3Revision: Sendable {
     case r1, r2
 }
 

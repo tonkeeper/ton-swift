@@ -6,7 +6,7 @@ import BigInt
 //  code:(Maybe ^Cell) data:(Maybe ^Cell)
 //  library:(HashmapE 256 SimpleLib) = StateInit;
 
-public struct StateInit: CellCodable {
+public struct StateInit: CellCodable, Sendable {
     var splitDepth: UInt32?
     var special: TickTock?
     var code: Cell?
@@ -86,7 +86,7 @@ struct TickTock: CellCodable {
 // Source: https://github.com/ton-blockchain/ton/blob/24dc184a2ea67f9c47042b4104bbb4d82289fac1/crypto/block/block.tlb#L145
 // simple_lib$_ public:Bool root:^Cell = SimpleLib;
 
-public struct SimpleLibrary: Hashable {
+public struct SimpleLibrary: Hashable, Sendable {
     var `public`: Bool
     var root: Cell
 }

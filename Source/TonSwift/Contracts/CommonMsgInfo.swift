@@ -22,7 +22,7 @@ import Foundation
                      created_at:uint32 = CommonMsgInfo;
  */
 
-public struct CommonMsgInfoInternal {
+public struct CommonMsgInfoInternal: Sendable {
     public let ihrDisabled: Bool
     public let bounce: Bool
     public let bounced: Bool
@@ -35,20 +35,20 @@ public struct CommonMsgInfoInternal {
     public let createdAt: UInt32
 }
 
-public struct CommonMsgInfoExternalIn {
+public struct CommonMsgInfoExternalIn: Sendable {
     public let src: ExternalAddress?
     public let dest: Address
     public let importFee: Coins
 }
 
-public struct CommonMsgInfoExternalOut {
+public struct CommonMsgInfoExternalOut: Sendable {
     public let src: Address
     public let dest: ExternalAddress?
     public let createdLt: UInt64
     public let createdAt: UInt32
 }
 
-public enum CommonMsgInfo: CellCodable {
+public enum CommonMsgInfo: CellCodable, Sendable {
     case internalInfo(info: CommonMsgInfoInternal)
     case externalOutInfo(info: CommonMsgInfoExternalOut)
     case externalInInfo(info: CommonMsgInfoExternalIn)

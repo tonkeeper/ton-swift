@@ -8,7 +8,7 @@
 import Foundation
 import BigInt
 
-public struct NFTTransferData: CellCodable {
+public struct NFTTransferData: CellCodable, Sendable {
     public let queryId: UInt64
     public let newOwnerAddress: Address
     public let responseAddress: Address

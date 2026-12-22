@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct KeyPair: Codable {
+public struct KeyPair: Codable, Sendable {
     public let publicKey: PublicKey
     public let privateKey: PrivateKey
     

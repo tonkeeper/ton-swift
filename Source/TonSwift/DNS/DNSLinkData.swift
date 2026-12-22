@@ -1,7 +1,7 @@
 import Foundation
 import BigInt
 
-public struct DNSLinkData: CellCodable {
+public struct DNSLinkData: CellCodable, Sendable {
   public let queryId: UInt64
   public let linkAddress: Address?
   

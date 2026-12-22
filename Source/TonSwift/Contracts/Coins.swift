@@ -2,7 +2,7 @@ import Foundation
 import BigInt
 
 /// 128-bit integer representing base TON currency: toncoins (aka `grams` in block.tlb).
-public struct Coins {
+public struct Coins: Sendable {
     var amount: BigUInt
     
     init(_ a: some BinaryInteger) {

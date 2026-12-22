@@ -1,7 +1,7 @@
 import Foundation
 import BigInt
 
-public struct DNSLinkMessage {
+public struct DNSLinkMessage: Sendable {
   public static func internalMessage(nftAddress: Address,
                                      linkAddress: Address?,
                                      dnsLinkAmount: BigUInt,

@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Address: Hashable, Codable {
+public struct Address: Hashable, Codable, Sendable {
     public let workchain: Int8
     public let hash: Data
     
@@ -111,7 +111,7 @@ extension Address: CellCodable, StaticSize {
 }
 
 /// The most compact address encoding that's often used within smart contracts: workchain + hash.
-public struct CompactAddress: Hashable, CellCodable, StaticSize {
+public struct CompactAddress: Hashable, CellCodable, StaticSize, Sendable {
     public static let bitWidth: Int = 8 + 256
     public let inner: Address
     

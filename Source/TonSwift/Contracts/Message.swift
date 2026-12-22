@@ -7,7 +7,7 @@ import Foundation
                     body:(Either X ^X) = Message X;
  */
 
-public struct Message: CellCodable {
+public struct Message: CellCodable, Sendable {
     public let info: CommonMsgInfo
     public let stateInit: StateInit?
     public let body: Cell

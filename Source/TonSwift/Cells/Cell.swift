@@ -7,7 +7,7 @@ public let BitsPerCell = 1023
 public let RefsPerCell = 4
 
 
-public enum CellType: Int {
+public enum CellType: Int, Sendable {
     case ordinary = -1
     case prunedBranch = 1
     case library = 2
@@ -16,7 +16,7 @@ public enum CellType: Int {
 }
 
 /// Metrics of a cell or a builder
-public struct CellMetrics {
+public struct CellMetrics: Sendable {
     /// Number of bits in the cell
     var bitsCount: Int
     /// Number of refs in the cell
@@ -24,7 +24,7 @@ public struct CellMetrics {
 }
 
 /// TON cell
-public struct Cell: Hashable {
+public struct Cell: Hashable, Sendable {
     
     private let basic: BasicCell
     
@@ -408,7 +408,7 @@ func getRepr(originalBits: Bitstring, bits: Bitstring, refs: [Cell], level: UInt
 }
 
 
-public struct ExoticPruned {
+public struct ExoticPruned: Sendable {
     public var mask: UInt32
     public var pruned: [(depth: UInt32, hash: Data)]
 }
@@ -592,7 +592,7 @@ func exoticLibrary(bits: Bitstring, refs: [Cell]) throws {
     }
 }
 
-public struct LevelMask {
+public struct LevelMask: Sendable {
     private var _mask: UInt32 = 0
     private var _hashIndex: UInt32
     private var _hashCount: UInt32

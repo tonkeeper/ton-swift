@@ -1,6 +1,6 @@
 import Foundation
 
-public struct CommentEncryptor {
+public struct CommentEncryptor: Sendable {
   enum Error: Swift.Error {
     case commentIsEmpty
     case failedGetSharedSecret(error: Swift.Error)

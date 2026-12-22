@@ -1,7 +1,7 @@
 import Foundation
 import CryptoKit
 
-public enum Ed25519 {
+public enum Ed25519: Sendable {
     
     public enum Error: Swift.Error {
         case sharedSecretError(Swift.Error)
@@ -11,7 +11,7 @@ public enum Ed25519 {
     static let ED25519_CURVE = "ed25519 seed"
     public static let HARDENED_OFFSET: UInt32 = 0x80000000
     
-    public struct Keys {
+    public struct Keys: Sendable {
         var key: Data
         var chainCode: Data
     }

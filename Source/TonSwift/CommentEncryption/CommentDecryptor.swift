@@ -1,6 +1,6 @@
 import Foundation
 
-public struct CommentDecryptor {
+public struct CommentDecryptor: Sendable {
   enum Error: Swift.Error {
     case incorrectCipherData
     case incorrectCipherDataLength

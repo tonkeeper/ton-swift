@@ -3,7 +3,7 @@ import Foundation
 /// Various raw options for sending a message that affect error handling,
 /// paying fees and sending the value.
 /// This struct is a wrapper around sendmode flags that prevents accidental misuse.
-public struct SendMode {
+public struct SendMode: Sendable {
     /// Pays message fwd/ihr fees separately.
     /// If the flag is not set, those fees are subtracted from the message value.
     public let payMsgFees: Bool
@@ -56,7 +56,7 @@ extension SendMode: RawRepresentable {
     }
 }
 
-public enum SendValueOptions {
+public enum SendValueOptions: Sendable {
     /// Default choice: send the value specified for the message (minus the possible fees).
     case messageValue
 

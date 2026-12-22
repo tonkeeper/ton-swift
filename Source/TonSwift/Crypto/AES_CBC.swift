@@ -1,7 +1,7 @@
 import Foundation
 import CommonCrypto
 
-public struct AES_CBC {
+public struct AES_CBC: Sendable {
   enum Error: Swift.Error {
     case encryptionError(status: CCCryptorStatus)
     case decryptionError(status: CCCryptorStatus)

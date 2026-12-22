@@ -2,11 +2,11 @@ import Foundation
 import BigInt
 import TweetNacl
 
-public enum WalletContractV2Revision {
+public enum WalletContractV2Revision: Sendable {
     case r1, r2
 }
 
-public final class WalletV2: WalletContract {
+public final class WalletV2: WalletContract, Sendable {
     public let workchain: Int8
     public let stateInit: StateInit
     public let publicKey: Data

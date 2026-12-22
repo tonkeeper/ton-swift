@@ -1,7 +1,7 @@
 import Foundation
 import TweetNacl
 
-public enum Mnemonic {
+public enum Mnemonic: Sendable {
     public static let words = String.englishMnemonics
     
     /**

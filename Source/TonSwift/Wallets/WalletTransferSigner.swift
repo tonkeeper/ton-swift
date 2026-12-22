@@ -9,7 +9,7 @@ public protocol WalletTransferSigner {
     func signMessage(_ message: Data) throws -> Data
 }
 
-public struct WalletTransferSecretKeySigner: WalletTransferSigner {
+public struct WalletTransferSecretKeySigner: WalletTransferSigner, Sendable {
     private let secretKey: Data
     
     public init(secretKey: Data) {
@@ -25,7 +25,7 @@ public struct WalletTransferSecretKeySigner: WalletTransferSigner {
     }
 }
 
-public struct WalletTransferEmptyKeySigner: WalletTransferSigner {
+public struct WalletTransferEmptyKeySigner: WalletTransferSigner, Sendable {
     public init() {}
     
     public func signMessage(_ message: Data) throws -> Data {

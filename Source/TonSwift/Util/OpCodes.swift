@@ -1,4 +1,4 @@
-public enum OpCodes {
+public enum OpCodes: Sendable {
   public static let OUT_ACTION_SEND_MSG_TAG: Int32 = 0x0ec3c86d
   public static let SIGNED_EXTERNAL: Int32 = 0x7369676e
   public static let SIGNED_INTERNAL: Int32 = 0x73696e74

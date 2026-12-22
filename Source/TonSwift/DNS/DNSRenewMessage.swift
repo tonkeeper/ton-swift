@@ -1,7 +1,7 @@
 import Foundation
 import BigInt
 
-public struct DNSRenewMessage {
+public struct DNSRenewMessage: Sendable {
   public static func internalMessage(nftAddress: Address,
                                      dnsLinkAmount: BigUInt,
                                      stateInit: StateInit?) throws -> MessageRelaxed {
