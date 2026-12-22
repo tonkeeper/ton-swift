@@ -21,3 +21,11 @@ jobs:
       run: cd Example; xcodebuild -workspace ton-swift-example.xcworkspace -scheme ton-swift-example -configuration Release -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17'
     - name: Test
       run: cd Example; xcodebuild -workspace ton-swift-example.xcworkspace -scheme TonSwift-Unit-Tests -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17' test
+  swiftPackage:
+    runs-on: macos-latest
+    steps:
+    - uses: actions/checkout@v2
+    - name: Build
+      run: xcodebuild -scheme TonSwift -destination 'platform=iOS Simulator,name=iPhone 17' build-for-testing
+    - name: Test
+      run: xcodebuild -scheme TonSwift -destination 'platform=iOS Simulator,name=iPhone 17' test-without-building
