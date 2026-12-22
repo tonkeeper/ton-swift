@@ -236,7 +236,7 @@ final class GoldenVectorsTests: XCTestCase {
         XCTAssertEqual(String(BigUInt(big)!, radix: 16), String(repeating: "f", count: 64))
         XCTAssertEqual(BigUInt("18446744073709551616"), BigUInt(1) << 64)
 
-        // "", "-", "+" and "-0" are not here: BigInt 5.7 parses them as nil, nil, nil and 0, BigInt 5.3 as 0, -0, 0 and -0.
+        // "", "-", "+" and "-0" are not here: BigInt 5.4 and later parse them as nil, nil, nil and 0, BigInt 5.3 as 0, -0, 0 and -0.
         let edgeCases = ["+1", "-1", " 1", "1 ", "1_000", "0x10", "1.5", "1e3", "abc", "١"]
         XCTAssertEqual(edgeCases.map { "\($0)|\(describe(BigUInt($0)))|\(describe(BigInt($0)))" }, [
             "+1|1|1",
